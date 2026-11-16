@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react'
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { getCurrentPhase, getLoadFactor, getTodaysTraining, today } from '../lib/dates'
-import { nextStage, setWeights, snapToStage, stageBelow } from '../data/weightStages'
+import { nextStage, setWeights, snapToStage, warmupWeight } from '../data/weightStages'
 import { getTodaysWorkout, startWorkout, getLastExerciseSets, getExerciseSetData, logExerciseSets, completeExercise, getWorkoutExercises, getExerciseHistory, type WorkoutLog, type ExerciseHistoryPoint } from '../lib/api'
 import { orderExercises } from '../lib/exerciseOrder'
 import { getDeferred, addDeferred, orderByDeferred } from '../lib/skipQueue'
@@ -274,8 +274,8 @@ export default function ExerciseDetail() {
   }
 
   // Alle noch offenen Arbeitssätze um eine Stufe anheben; leere und erledigte
-  // Sätze bleiben. Der offene Aufwärmsatz geht mit: eine Stufe unter das neue
-  // Top-Gewicht.
+  // Sätze bleiben. Der offene Aufwärmsatz geht mit: ca. 2/3 des neuen
+  // Top-Gewichts.
   function bumpAllSets() {
     const id = exercise?.id ?? ''
     const bumpable = (s: SetData, i: number) => i >= warmupCount && !s.completed && s.weight_kg > 0
@@ -286,7 +286,7 @@ export default function ExerciseDetail() {
     const top = Math.max(0, ...bumped.slice(warmupCount).map(s => s.weight_kg))
     const updated = bumped.map((s, i) =>
       i < warmupCount && !s.completed && top > 0
-        ? { ...s, weight_kg: stageBelow(id, top) ?? Math.max(0, round1(top - step)) }
+        ? { ...s, weight_kg: warmupWeight(id, top) }
         : s
     )
     setSets(updated)

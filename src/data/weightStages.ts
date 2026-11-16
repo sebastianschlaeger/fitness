@@ -59,15 +59,30 @@ export function stageBelow(exerciseId: string, kg: number): number | null {
   return lower.length > 0 ? lower[lower.length - 1] : null
 }
 
+/** Anteil des Arbeitsgewichts für den Aufwärmsatz (Sebastian 16.11.2026: „ca. 2/3 des Maximalgewichts“). */
+export const WARMUP_SHARE = 2 / 3
+
+/**
+ * Aufwärmgewicht zu einem Arbeitsgewicht: echte Stufe nahe 2/3 davon, immer unter dem
+ * Arbeitsgewicht (sonst die Stufe direkt darunter; am Blockanfang dieselbe Stufe).
+ * Ohne Stufenliste auf 0,5 kg gerundet.
+ */
+export function warmupWeight(exerciseId: string, top: number): number {
+  if (top <= 0) return 0
+  const raw = top * WARMUP_SHARE
+  if (!WEIGHT_STAGES[exerciseId]) return Math.round(raw * 2) / 2
+  const snapped = snapToStage(exerciseId, raw)
+  return snapped < top ? snapped : stageBelow(exerciseId, top) ?? top
+}
+
 /**
  * Reihe einer Übung aus dem schwersten Satz der letzten Einheit: Alle Arbeitssätze
- * liegen auf diesem Gewicht, der Aufwärmsatz eine Stufe darunter (am Blockanfang
- * auf derselben Stufe).
+ * liegen auf diesem Gewicht, der Aufwärmsatz bei ca. 2/3 davon (warmupWeight).
  */
 export function setWeights(exerciseId: string, heaviest: number, warmupCount: number, workSets: number): number[] | null {
   if (!WEIGHT_STAGES[exerciseId] || heaviest <= 0) return null
   const top = snapToStage(exerciseId, heaviest)
   const work = Array.from({ length: workSets }, () => top)
   if (warmupCount === 0) return work
-  return [stageBelow(exerciseId, top) ?? top, ...work]
+  return [warmupWeight(exerciseId, top), ...work]
 }
