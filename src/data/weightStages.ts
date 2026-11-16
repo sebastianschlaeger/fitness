@@ -33,6 +33,8 @@ const WEIGHT_STAGES: Record<string, number[]> = {
   'beinbeuger-l030': BH_BLOCK,
   'hintere-schulter-l410': BH_BLOCK,
   'kabel-crunches-l480': BH_BLOCK,
+  'trizeps-kabel-l480': BH_BLOCK,
+  'bizeps-kabel-l480': BH_BLOCK,
   'latzug-pl110': SCHEIBEN,
   'kh-schraegbank': KURZHANTELN,
 }

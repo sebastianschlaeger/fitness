@@ -357,6 +357,33 @@ function mitAusdauer(day: TrainingDay, cardio: Exercise): TrainingDay {
   return { ...day, exercises: [...day.exercises, cardio] }
 }
 
+/** Armübungen am Kabelturm (Sebastian 16.11.2026: „1“), je Tag eine, vor der Bauchübung */
+const TRIZEPS_KABEL: Exercise = {
+  id: 'trizeps-kabel-l480',
+  name: 'Trizepsdrücken am Kabel',
+  equipment: 'L480 Multifunktionsturm (Seil)',
+  equipmentImage: '/images/equipment/bh-l480-multistation.jpg',
+  sets: 3,
+  reps: '8-15',
+  hints: 'Seil oben einhängen, Ellbogen fest am Körper, nur die Unterarme bewegen, unten Seil auseinanderziehen. Erstes Mal: mit 10 kg anfangen, geht es leicht, eine Stufe hoch.',
+}
+
+const BIZEPS_KABEL: Exercise = {
+  id: 'bizeps-kabel-l480',
+  name: 'Bizepscurl am Kabel',
+  equipment: 'L480 Multifunktionsturm (Stange oder Seil)',
+  equipmentImage: '/images/equipment/bh-l480-multistation.jpg',
+  sets: 3,
+  reps: '8-15',
+  hints: 'Stange unten einhängen, Ellbogen fest am Körper, ohne Schwung aus dem Rücken. Erstes Mal: mit 10 kg anfangen, geht es leicht, eine Stufe hoch.',
+}
+
+/** Übung vor der letzten (Bauch) einfügen */
+function mitArm(day: TrainingDay, arm: Exercise): TrainingDay {
+  const ex = day.exercises
+  return { ...day, exercises: [...ex.slice(0, -1), arm, ...ex.slice(-1)] }
+}
+
 /** Aufbau: 3 Arbeitssätze à 8–15 (plus 1 Aufwärmsatz, den die App selbst zeigt) */
 function aufbau(day: TrainingDay): TrainingDay {
   return { ...day, exercises: day.exercises.map(e => ({ ...e, sets: 3, reps: '8-15' })) }
@@ -442,8 +469,8 @@ export const phases: Phase[] = [
     restSeconds: 120,
     info: '1 Aufwärmsatz + 3 Arbeitssätze à 8–15. Alle Arbeitssätze auf demselben Gewicht, der Aufwärmsatz bei ca. 2/3 davon; Wiederholungen nicht bei 10 stoppen: weitermachen, bis die Bewegung deutlich langsamer wird, dann aufhören (2–3 wären noch gegangen), und die echte Zahl eintragen. Alle Arbeitssätze bei 15 → nächste Gewichtsstufe; unter 8 → eine Stufe zurück. Danach Ausdauer (25 Min., ab 23.11. 30).',
     days: [
-      mitAusdauer(aufbau(PHASE2_TAG_A), NACH_KRAFT_ERGOMETER),
-      mitAusdauer(aufbau(PHASE2_TAG_B), NACH_KRAFT_RUDERN),
+      mitAusdauer(aufbau(mitArm(PHASE2_TAG_A, TRIZEPS_KABEL)), NACH_KRAFT_ERGOMETER),
+      mitAusdauer(aufbau(mitArm(PHASE2_TAG_B, BIZEPS_KABEL)), NACH_KRAFT_RUDERN),
     ],
   },
 ]
