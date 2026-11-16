@@ -110,7 +110,7 @@ export default function Plan() {
           <li><span className="font-semibold text-text-primary">Nie-Null-Regel:</span> Jeden Tag mindestens eine Aktivität — Gym oder Walking Pad. Kein Tag bei Null.</li>
           <li><span className="font-semibold text-text-primary">2-Tage-Schutz:</span> Maximal 2 Ruhetage am Stück. Am 3. Tag wird trainiert, egal wie.</li>
           <li><span className="font-semibold text-text-primary">Krankheitsregel:</span> Bei Krankheit: Walking Pad statt Gym. Nur bei Fieber komplett pausieren.</li>
-          <li><span className="font-semibold text-text-primary">Sätze:</span> Aufwärmsatz bei ca. 2/3 des Arbeitsgewichts, alle Arbeitssätze auf demselben Gewicht, 2-3 Wdh Reserve.</li>
+          <li><span className="font-semibold text-text-primary">Sätze:</span> Aufwärmsatz bei ca. 2/3 des Arbeitsgewichts, alle Arbeitssätze auf demselben Gewicht. Jeder Satz geht, bis die Bewegung deutlich langsamer wird (2-3 Wdh Reserve), echte Zahl eintragen. Alle Sätze bei 15 → nächste Stufe.</li>
         </ul>
       </div>
     </div>
